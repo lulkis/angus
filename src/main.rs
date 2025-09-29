@@ -26,7 +26,7 @@ fn main() {
 
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([170.0, 330.0]) // Fenstergröße in Pixel
+            .with_inner_size([170.0, 350.0]) // Fenstergröße in Pixel
             .with_resizable(false),
         ..Default::default()
     };
