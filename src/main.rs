@@ -31,23 +31,23 @@ fn main() {
         ..Default::default()
     };
     
-    eframe::run_native(
+    let _ = eframe::run_native(
         "Angus",
         native_options,
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp { 
-                datetime: resp.current.time,
+                _datetime: resp.current.time,
                 temp: resp.current.temperature_2m
             };
-        Ok(Box::new(app))
-    }),
+            Ok(Box::new(app))
+        }),
     );
 }
 
 #[derive(Default)]
 struct MyEguiApp {
-    datetime: String,
+    _datetime: String,
     temp: f32,
 }
 
@@ -70,7 +70,7 @@ impl MyEguiApp {
         
     }
 
-    fn new(_cc: &eframe::CreationContext) -> Self {
+    fn _new(_cc: &eframe::CreationContext) -> Self {
         // Customize egui here with cc.egui_ctx.set_fonts and cc.egui_ctx.set_visuals.
         // Restore app state using cc.storage (requires the "persistence" feature).
         // Use the cc.gl (a glow::Context) to create graphics shaders and buffers that you can use
