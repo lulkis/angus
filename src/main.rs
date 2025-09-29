@@ -29,6 +29,7 @@ fn main() {
         "My egui App",
         native_options,
         Box::new(move |_cc| {
+            egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp { 
                 datetime: resp.current.time,
                 temp: resp.current.temperature_2m
@@ -49,6 +50,7 @@ impl MyEguiApp {
         egui::CentralPanel::default().show(ctx, |ui| {
            ui.heading(self.temp.to_string() + "°C");
            ui.heading(&mut self.datetime);
+           ui.image(egui::include_image!("../sprites/angus.png"));
         });
         
     }
