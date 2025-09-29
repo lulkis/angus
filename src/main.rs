@@ -50,7 +50,9 @@ impl MyEguiApp {
         egui::CentralPanel::default().show(ctx, |ui| {
            ui.heading(self.temp.to_string() + "°C");
            ui.heading(&mut self.datetime);
-           ui.image(egui::include_image!("../sprites/angus.png"));
+           ui.add(
+                egui::Image::new(egui::include_image!("../sprites/angus.png")).texture_options(egui::TextureOptions::NEAREST)
+            );
         });
         
     }
