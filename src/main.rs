@@ -24,9 +24,15 @@ fn main() {
     println!("Zeit: {:?}", resp.current.time);
     println!("Stundenweise Temperaturen: {:?}", resp.current.temperature_2m);
 
-    let native_options = eframe::NativeOptions::default();
+    let native_options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size([170.0, 330.0]) // Fenstergröße in Pixel
+            .with_resizable(false),
+        ..Default::default()
+    };
+    
     eframe::run_native(
-        "My egui App",
+        "Angus",
         native_options,
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
@@ -48,11 +54,18 @@ struct MyEguiApp {
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
         egui::CentralPanel::default().show(ctx, |ui| {
-           ui.heading(self.temp.to_string() + "°C");
-           ui.heading(&mut self.datetime);
-           ui.add(
-                egui::Image::new(egui::include_image!("../sprites/angus.png")).texture_options(egui::TextureOptions::NEAREST)
-            );
+            //ui.heading(&mut self.datetime);
+            ui.vertical_centered(|ui| {
+                ui.add(
+                    egui::Image::new(egui::include_image!("../sprites/angus.png"))
+                        .texture_options(egui::TextureOptions::NEAREST)
+                        .max_width(150.0)
+                );
+
+                ui.add(
+                    egui::Label::new(egui::RichText::new(self.temp.to_string() + "°C").size(32.0))   
+                );
+            });
         });
         
     }
