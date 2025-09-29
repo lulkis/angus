@@ -2,7 +2,6 @@ use reqwest;
 use serde::Deserialize;
 
 use eframe::egui;
-
 fn main() {
     #[derive(Debug, Deserialize)]
     struct Forecast {
@@ -53,11 +52,21 @@ struct MyEguiApp {
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
+        let img_path;
+
+        match self.temp {
+            -10.0..4.0 => img_path = egui::include_image!("../sprites/angus2_cold.png"),
+            5.0..14.0 => img_path = egui::include_image!("../sprites/angus2_little_cold.png"),
+            15.0..17.0 => img_path = egui::include_image!("../sprites/angus2_normal.png"),
+            18.0..22.0 => img_path = egui::include_image!("../sprites/angus2_warm.png"), 
+            _ => img_path = egui::include_image!("../sprites/angus.png")
+        };
+
         egui::CentralPanel::default().show(ctx, |ui| {
             //ui.heading(&mut self.datetime);
-            ui.vertical_centered(|ui| {
+            ui.vertical_centered(|ui| {        
                 ui.add(
-                    egui::Image::new(egui::include_image!("../sprites/angus.png"))
+                    egui::Image::new(img_path)
                         .texture_options(egui::TextureOptions::NEAREST)
                         .max_width(150.0)
                 );
