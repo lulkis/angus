@@ -1,27 +1,8 @@
-use reqwest;
-use serde::Deserialize;
-
 use eframe::egui;
+mod weather;
+
 fn main() {
-    #[derive(Debug, Deserialize)]
-    struct Forecast {
-        current: Current,
-    }
-
-    #[derive(Debug, Deserialize)]
-    struct Current {
-        time: String,
-        temperature_2m: f32,
-    }
-
-    let url = "https://api.open-meteo.com/v1/forecast?latitude=51.2217&longitude=6.7762&models=icon_seamless&current=temperature_2m&timezone=Europe%2FBerlin";
-    let resp = reqwest::blocking::get(url)
-        .unwrap()
-        .json::<Forecast>()
-        .unwrap();
-
-    println!("Zeit: {:?}", resp.current.time);
-    println!("Stundenweise Temperaturen: {:?}", resp.current.temperature_2m);
+    let weather: weather::Forecast = weather::get_weather();
 
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
@@ -29,15 +10,15 @@ fn main() {
             .with_resizable(false),
         ..Default::default()
     };
-    
+
     let _ = eframe::run_native(
         "Angus",
         native_options,
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp { 
-                _datetime: resp.current.time,
-                temp: resp.current.temperature_2m
+                _datetime: weather.current.time,
+                temp: weather.current.temperature_2m
             };
             Ok(Box::new(app))
         }),
