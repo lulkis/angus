@@ -34,10 +34,10 @@ impl MyEguiApp {
         let img_path;
 
         match self.temp {
-            -10.0..4.0 => img_path = egui::include_image!("../sprites/angus2_cold.png"),
-            5.0..14.0 => img_path = egui::include_image!("../sprites/angus2_little_cold.png"),
-            15.0..17.0 => img_path = egui::include_image!("../sprites/angus2_normal.png"),
-            18.0..22.0 => img_path = egui::include_image!("../sprites/angus2_warm.png"), 
+            -10.0..5.0 => img_path = egui::include_image!("../sprites/angus2_cold.png"),
+            5.0..15.0 => img_path = egui::include_image!("../sprites/angus2_little_cold.png"),
+            15.0..18.0 => img_path = egui::include_image!("../sprites/angus2_normal.png"),
+            18.0..23.0 => img_path = egui::include_image!("../sprites/angus2_warm.png"), 
             _ => img_path = egui::include_image!("../sprites/angus.png")
         };
 
