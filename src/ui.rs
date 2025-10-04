@@ -1,4 +1,4 @@
-use eframe::egui;
+use eframe::{egui, App};
 use crate::weather;
 
 pub fn create_ui(weather: weather::Forecast){
@@ -43,6 +43,10 @@ impl MyEguiApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             //ui.heading(&mut self.datetime);
+            if ui.button("Refresh").clicked() {
+
+            }
+
             ui.vertical_centered(|ui| {        
                 ui.add(
                     egui::Image::new(img_path)
