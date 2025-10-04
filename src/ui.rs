@@ -1,4 +1,5 @@
 use eframe::{egui, App};
+use egui::ImageSource;
 use crate::weather;
 
 pub fn create_ui(weather: weather::Forecast){
@@ -31,15 +32,7 @@ struct MyEguiApp {
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
-        let img_path;
-
-        match self.temp {
-            -10.0..5.0 => img_path = egui::include_image!("../sprites/angus2_cold.png"),
-            5.0..15.0 => img_path = egui::include_image!("../sprites/angus2_little_cold.png"),
-            15.0..18.0 => img_path = egui::include_image!("../sprites/angus2_normal.png"),
-            18.0..23.0 => img_path = egui::include_image!("../sprites/angus2_warm.png"), 
-            _ => img_path = egui::include_image!("../sprites/angus.png")
-        };
+        let img_path = get_sprite(self.temp);
 
         egui::CentralPanel::default().show(ctx, |ui| {
             //ui.heading(&mut self.datetime);
@@ -75,4 +68,14 @@ impl eframe::App for MyEguiApp {
    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
        self.test(ctx);
    }
+}
+
+fn get_sprite(temperature: f32) -> ImageSource<'static> {
+    match temperature {
+        -10.0..5.0 => egui::include_image!("../sprites/angus2_cold.png"),
+        5.0..15.0 => egui::include_image!("../sprites/angus2_little_cold.png"),
+        15.0..18.0 => egui::include_image!("../sprites/angus2_normal.png"),
+        18.0..23.0 => egui::include_image!("../sprites/angus2_warm.png"), 
+        _ => egui::include_image!("../sprites/angus.png")
+    }
 }
