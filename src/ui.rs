@@ -5,7 +5,7 @@ use crate::weather;
 pub fn create_ui(weather: weather::Forecast){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([170.0, 390.0]) // Fenstergröße in Pixel
+            .with_inner_size([200.0, 390.0]) // Fenstergröße in Pixel
             .with_resizable(false),
         ..Default::default()
     };
@@ -16,7 +16,7 @@ pub fn create_ui(weather: weather::Forecast){
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp { 
-                _datetime: weather.current.time,
+                datetime: weather.current.time,
                 temp: weather.current.temperature_2m
             };
             Ok(Box::new(app))
@@ -26,7 +26,7 @@ pub fn create_ui(weather: weather::Forecast){
 
 #[derive(Default)]
 struct MyEguiApp {
-    _datetime: String,
+    datetime: String,
     temp: f32,
 }
 
@@ -36,9 +36,13 @@ impl MyEguiApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             //ui.heading(&mut self.datetime);
-            if ui.button("Refresh").clicked() {
+            ui.horizontal(|ui| {
+                ui.heading(self.datetime.clone());
 
-            }
+                if ui.button("R").clicked() {
+
+                }
+            });
 
             ui.vertical_centered(|ui| {        
                 ui.add(
