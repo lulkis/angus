@@ -1,11 +1,11 @@
-use eframe::{egui, App};
+use eframe::{egui};
 use egui::ImageSource;
 use crate::weather;
 
 pub fn create_ui(weather: weather::Forecast){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([170.0, 350.0]) // Fenstergröße in Pixel
+            .with_inner_size([170.0, 390.0]) // Fenstergröße in Pixel
             .with_resizable(false),
         ..Default::default()
     };
