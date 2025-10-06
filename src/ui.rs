@@ -40,7 +40,7 @@ impl MyEguiApp {
                 ui.heading(self.datetime.clone());
 
                 if ui.button("R").clicked() {
-
+                    println!("Update Weather");
                 }
             });
 
