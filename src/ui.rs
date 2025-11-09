@@ -82,12 +82,11 @@ impl eframe::App for MyEguiApp {
    }
 }
 
-fn get_sprite(temperature: f32) -> ImageSource<'static> {
-    match temperature {
-        -10.0..5.0 => egui::include_image!("../sprites/angus_cold.png"),
-        5.0..15.0 => egui::include_image!("../sprites/angus_little_cold.png"),
-        15.0..18.0 => egui::include_image!("../sprites/angus.png"),
-        18.0..23.0 => egui::include_image!("../sprites/angus.png"), 
-        _ => egui::include_image!("../sprites/angus.png")
-    }
+fn get_angus() -> Vec<egui::Image<'static>> {
+    let mut arr = Vec::new();
+
+    arr.push(egui::Image::new(egui::include_image!("../sprites/jacket.png")).texture_options(egui::TextureOptions::NEAREST));
+    arr.push(egui::Image::new(egui::include_image!("../sprites/hat_scarf.png")).texture_options(egui::TextureOptions::NEAREST));
+
+    return arr;
 }
