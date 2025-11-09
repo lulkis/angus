@@ -5,7 +5,7 @@ use crate::weather;
 pub fn create_ui(weather: weather::Forecast){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([400.0, 400.]) // Fenstergröße in Pixel
+            .with_inner_size([400.0, 400.]),
             .with_resizable(false),
         ..Default::default()
     };
@@ -21,7 +21,7 @@ pub fn create_ui(weather: weather::Forecast){
             };
 
             let mut visuals = egui::Visuals::dark();
-            visuals.panel_fill = egui::Color32::from_rgb(200, 200, 200); // Sehr dunkles Blau
+            visuals.panel_fill = egui::Color32::from_rgb(200, 200, 200);
             visuals.override_text_color = Some(egui::Color32::from_rgb(0, 0, 0));
             _cc.egui_ctx.set_visuals(visuals);
 
@@ -38,8 +38,8 @@ struct MyEguiApp {
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
-        let img_path = get_sprite(self.temp);
-            
+        let to_paint: Vec<egui::Image<'static>> = get_angus();
+
         egui::CentralPanel::default().show(ctx, |ui| {
             //ui.heading(&mut self.datetime);
             
@@ -52,12 +52,15 @@ impl MyEguiApp {
             //});
 
             ui.vertical_centered(|ui| {        
-                let _base_response = ui.add(
-                    egui::Image::new(img_path)
+                let base_response = ui.add(
+                    egui::Image::new(egui::include_image!("../sprites/angus.png"))
                         .texture_options(egui::TextureOptions::NEAREST)
                         .max_width(350.0)
                 );
-                //ui.put(base_response.rect, egui::Image::new(img_path2).texture_options(egui::TextureOptions::NEAREST));
+
+                for image in to_paint {
+                    ui.put(base_response.rect, image);
+                }
 
                 ui.add(
                     egui::Label::new(egui::RichText::new(self.temp.to_string() + "°C").size(32.0))   
@@ -68,10 +71,6 @@ impl MyEguiApp {
     }
 
     fn _new(_cc: &eframe::CreationContext) -> Self {
-        // Customize egui here with cc.egui_ctx.set_fonts and cc.egui_ctx.set_visuals.
-        // Restore app state using cc.storage (requires the "persistence" feature).
-        // Use the cc.gl (a glow::Context) to create graphics shaders and buffers that you can use
-        // for e.g. egui::PaintCallback.
         Self::default()
     }
 }
