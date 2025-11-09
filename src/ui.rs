@@ -1,7 +1,5 @@
-use eframe::{egui, epaint};
-use egui::Color32;
+use eframe::{egui};
 use egui::ImageSource;
-use egui::Frame;
 use crate::weather;
 
 pub fn create_ui(weather: weather::Forecast){
@@ -54,11 +52,12 @@ impl MyEguiApp {
             //});
 
             ui.vertical_centered(|ui| {        
-                ui.add(
+                let _base_response = ui.add(
                     egui::Image::new(img_path)
                         .texture_options(egui::TextureOptions::NEAREST)
                         .max_width(350.0)
                 );
+                //ui.put(base_response.rect, egui::Image::new(img_path2).texture_options(egui::TextureOptions::NEAREST));
 
                 ui.add(
                     egui::Label::new(egui::RichText::new(self.temp.to_string() + "°C").size(32.0))   
