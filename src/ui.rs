@@ -1,11 +1,10 @@
 use eframe::{egui};
-use egui::ImageSource;
 use crate::weather;
 
 pub fn create_ui(weather: weather::Forecast){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([400.0, 400.]),
+            .with_inner_size([400.0, 420.])
             .with_resizable(false),
         ..Default::default()
     };
@@ -15,7 +14,7 @@ pub fn create_ui(weather: weather::Forecast){
         native_options,
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
-            let app = MyEguiApp { 
+            let app = MyEguiApp {
                 datetime: weather.current.time,
                 temp: weather.current.temperature_2m
             };
@@ -42,7 +41,7 @@ impl MyEguiApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             //ui.heading(&mut self.datetime);
-            
+
             //ui.horizontal(|ui| {
             //    ui.heading(self.datetime.clone());
             //
@@ -51,7 +50,7 @@ impl MyEguiApp {
             //    }
             //});
 
-            ui.vertical_centered(|ui| {        
+            ui.vertical_centered(|ui| {
                 let base_response = ui.add(
                     egui::Image::new(egui::include_image!("../sprites/angus.png"))
                         .texture_options(egui::TextureOptions::NEAREST)
@@ -63,11 +62,11 @@ impl MyEguiApp {
                 }
 
                 ui.add(
-                    egui::Label::new(egui::RichText::new(self.temp.to_string() + "°C").size(32.0))   
+                    egui::Label::new(egui::RichText::new(self.temp.to_string() + "°C").size(32.0))
                 );
             });
         });
-        
+
     }
 
     fn _new(_cc: &eframe::CreationContext) -> Self {
@@ -84,8 +83,9 @@ impl eframe::App for MyEguiApp {
 fn get_angus() -> Vec<egui::Image<'static>> {
     let mut arr = Vec::new();
 
-    arr.push(egui::Image::new(egui::include_image!("../sprites/jacket.png")).texture_options(egui::TextureOptions::NEAREST));
-    arr.push(egui::Image::new(egui::include_image!("../sprites/hat_scarf.png")).texture_options(egui::TextureOptions::NEAREST));
+
+    arr.push(egui::Image::new(egui::include_image!("../sprites/scarf.png")).texture_options(egui::TextureOptions::NEAREST));
+    //arr.push(egui::Image::new(egui::include_image!("../sprites/hat_scarf.png")).texture_options(egui::TextureOptions::NEAREST));
 
     return arr;
 }
