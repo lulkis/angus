@@ -4,7 +4,7 @@ use crate::weather;
 pub fn create_ui(weather: weather::Forecast){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([400.0, 420.])
+            .with_inner_size([365.0, 420.])
             .with_resizable(false),
         ..Default::default()
     };
@@ -20,8 +20,8 @@ pub fn create_ui(weather: weather::Forecast){
             };
 
             let mut visuals = egui::Visuals::dark();
-            visuals.panel_fill = egui::Color32::from_rgb(200, 200, 200);
-            visuals.override_text_color = Some(egui::Color32::from_rgb(0, 0, 0));
+            visuals.panel_fill = egui::Color32::from_rgb(5, 5, 5);
+            visuals.override_text_color = Some(egui::Color32::from_rgb(250, 250, 250));
             _cc.egui_ctx.set_visuals(visuals);
 
             Ok(Box::new(app))
@@ -52,15 +52,16 @@ impl MyEguiApp {
 
             ui.vertical_centered(|ui| {
                 let base_response = ui.add(
-                    egui::Image::new(egui::include_image!("../sprites/angus.png"))
+                    egui::Image::new(egui::include_image!("../sprites/backgrounds/background.png"))
                         .texture_options(egui::TextureOptions::NEAREST)
                         .max_width(350.0)
                 );
 
+                ui.put(base_response.rect, egui::Image::new(egui::include_image!("../sprites/angus.png")).texture_options(egui::TextureOptions::NEAREST));
                 for image in to_paint {
                     ui.put(base_response.rect, image);
                 }
-
+                ui.add_space(8.0);
                 ui.add(
                     egui::Label::new(egui::RichText::new(self.temp.to_string() + "°C").size(32.0))
                 );
