@@ -7,8 +7,7 @@ pub fn create_ui(weather: weather::Forecast){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([365.0, 460.])
-            .with_resizable(false)
-            .with_decorations(false),
+            .with_resizable(false),
         ..Default::default()
     };
 
@@ -49,32 +48,6 @@ impl MyEguiApp {
                 let area_rect = Rect::from_min_size(avail.min, egui::vec2(avail.width(), height));
 
                 let frame = egui::Frame::new().fill(egui::Color32::from_rgb(250, 250, 250));
-
-                //ui.add();
-
-                //let drag_resp = ui.interact(area_rect, ui.id().with("titlebar_drag_area"), Sense::drag());
-                //if drag_resp.drag_started() {
-                //    ctx.send_viewport_cmd(egui::ViewportCommand::StartDrag);
-                //}
-
-                //let mut child = ui.new_child(
-                //    egui::UiBuilder::new()
-                //        .max_rect(area_rect)
-                //        .layout(Layout::left_to_right(egui::Align::Min)),
-                //);
-                //child.add_space(6.0);
-
-                //child.painter().text(
-                //    child.available_rect_before_wrap().center(),
-                //    Align2::CENTER_CENTER,
-                //    "Angus",
-                //    TextStyle::Heading.resolve(&child.style()),
-                //    child.visuals().text_color(),
-                //);
-
-                //if child.add_sized(egui::vec2(28.0, height - 6.0), egui::Button::new("X")).clicked() {
-                //    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
-                //}
             });
 
             ui.add_space(28.0);
