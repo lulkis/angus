@@ -18,7 +18,11 @@ pub fn create_ui(weather: weather::Forecast){
             egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp {
                 datetime: weather.current.time,
-                temp: 3.0
+                temp: weather.current.temperature_2m,
+                clouds: weather.current.cloud_cover,
+                rain: weather.current.rain,
+                snow: weather.current.snowfall,
+                wind: weather.current.wind_speed_10m,
             };
 
             let mut visuals = egui::Visuals::dark();
@@ -35,11 +39,20 @@ pub fn create_ui(weather: weather::Forecast){
 struct MyEguiApp {
     datetime: String,
     temp: f32,
+    clouds: f32,
+    rain: f32,
+    snow: f32,
+    wind: f32,
 }
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
         let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp);
+
+        println!("{}", self.clouds);
+        println!("{}", self.rain);
+        println!("{}", self.snow);
+        println!("{}", self.wind);
 
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.horizontal(|ui| {
