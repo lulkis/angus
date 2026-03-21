@@ -1,5 +1,4 @@
 use eframe::{egui};
-use egui::{Rect, Sense, Layout, Align2, TextStyle};
 use crate::weather;
 use crate::angus_builder;
 
@@ -49,20 +48,13 @@ impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
         let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp);
 
+        println!("{}", self.datetime);
         println!("{}", self.clouds);
         println!("{}", self.rain);
         println!("{}", self.snow);
         println!("{}", self.wind);
 
         egui::CentralPanel::default().show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                let height = 28.0;
-                let avail = ui.available_rect_before_wrap();
-                let area_rect = Rect::from_min_size(avail.min, egui::vec2(avail.width(), height));
-
-                let frame = egui::Frame::new().fill(egui::Color32::from_rgb(250, 250, 250));
-            });
-
             ui.add_space(28.0);
             ui.vertical_centered(|ui| {
                 let base_response = ui.add(
