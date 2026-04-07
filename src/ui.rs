@@ -22,6 +22,7 @@ pub fn create_ui(weather: weather::Forecast){
                 rain: weather.current.rain,
                 snow: weather.current.snowfall,
                 wind: weather.current.wind_speed_10m,
+                w_code: weather.current.weather_code,
             };
 
             let mut visuals = egui::Visuals::dark();
@@ -42,17 +43,12 @@ struct MyEguiApp {
     rain: f32,
     snow: f32,
     wind: f32,
+    w_code: u32,
 }
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
-        let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp);
-
-        println!("{}", self.datetime);
-        println!("{}", self.clouds);
-        println!("{}", self.rain);
-        println!("{}", self.snow);
-        println!("{}", self.wind);
+        let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp, self.clouds);
 
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.add_space(28.0);

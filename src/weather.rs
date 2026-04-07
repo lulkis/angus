@@ -14,12 +14,13 @@ pub struct Current {
     pub rain: f32,
     pub snowfall: f32,
     pub wind_speed_10m: f32,
+    pub weather_code: u32,
 }
 
 pub fn get_weather() -> Forecast {
     print!("Start fetching Weather\n");
 
-    let url = "https://api.open-meteo.com/v1/forecast?latitude=51.2217&longitude=6.7762&current=temperature_2m,cloud_cover,rain,snowfall,wind_speed_10m&timezone=Europe%2FBerlin";
+    let url = "https://api.open-meteo.com/v1/forecast?latitude=51.2563&longitude=7.1482&current=temperature_2m,cloud_cover,rain,snowfall,wind_speed_10m,weather_code&timezone=Europe%2FBerlin";
     let resp = reqwest::blocking::get(url)
         .unwrap()
         .json::<Forecast>()
