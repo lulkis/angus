@@ -6,20 +6,14 @@ pub fn get_angus(temp: f32, clouds: f32, rain: f32) -> Vec<egui::Image<'static>>
         -20.0..-10.0 => {
             arr.push(egui::Image::new(egui::include_image!("../sprites/ice.png")).texture_options(egui::TextureOptions::NEAREST));
         },
-        -10.0..0.0 => {
+        -10.0..5.0 => {
             arr.push(egui::Image::new(egui::include_image!("../sprites/earwarmer.png")).texture_options(egui::TextureOptions::NEAREST));
             arr.push(egui::Image::new(egui::include_image!("../sprites/winterboots.png")).texture_options(egui::TextureOptions::NEAREST));
             arr.push(egui::Image::new(egui::include_image!("../sprites/winter_jacket.png")).texture_options(egui::TextureOptions::NEAREST));
             arr.push(egui::Image::new(egui::include_image!("../sprites/gloves.png")).texture_options(egui::TextureOptions::NEAREST));
             arr.push(egui::Image::new(egui::include_image!("../sprites/scarf.png")).texture_options(egui::TextureOptions::NEAREST));
         },
-        0.0..5.0 => {
-            arr.push(egui::Image::new(egui::include_image!("../sprites/scarf.png")).texture_options(egui::TextureOptions::NEAREST));
-            arr.push(egui::Image::new(egui::include_image!("../sprites/earwarmer.png")).texture_options(egui::TextureOptions::NEAREST));
-            arr.push(egui::Image::new(egui::include_image!("../sprites/gloves.png")).texture_options(egui::TextureOptions::NEAREST));
-            arr.push(egui::Image::new(egui::include_image!("../sprites/winterboots.png")).texture_options(egui::TextureOptions::NEAREST));
-        },
-        5.0..10.0 => println!("Between 5° and 10°"),
+        5.0..10.0 => {println!("Between 5° and 10°")},
         10.0..15.0 => {
             arr.push(egui::Image::new(egui::include_image!("../sprites/jeans.png")).texture_options(egui::TextureOptions::NEAREST));
             arr.push(egui::Image::new(egui::include_image!("../sprites/sneaker.png")).texture_options(egui::TextureOptions::NEAREST));
