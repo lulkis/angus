@@ -48,7 +48,7 @@ struct MyEguiApp {
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
-        let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp, self.clouds);
+        let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp, self.clouds, self.rain);
 
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.add_space(28.0);

@@ -1,4 +1,4 @@
-pub fn get_angus(temp: f32, clouds: f32) -> Vec<egui::Image<'static>> {
+pub fn get_angus(temp: f32, clouds: f32, rain: f32) -> Vec<egui::Image<'static>> {
     let mut arr = Vec::new();
 
     // Adding Cloth based on Temperature (-10°C up to 40°C)
@@ -52,6 +52,10 @@ pub fn get_angus(temp: f32, clouds: f32) -> Vec<egui::Image<'static>> {
 
     if clouds < 20.0 {
         arr.push(egui::Image::new(egui::include_image!("../sprites/sunglasses.png")).texture_options(egui::TextureOptions::NEAREST));
+    }
+
+    if rain > 0.0 {
+        arr.push(egui::Image::new(egui::include_image!("../sprites/umbrella.png")).texture_options(egui::TextureOptions::NEAREST));
     }
 
     return arr;
