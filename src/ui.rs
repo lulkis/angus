@@ -16,17 +16,17 @@ pub fn create_ui(weather: weather::Forecast){
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp {
-                datetime: weather.current.time,
+                //datetime: weather.current.time,
                 temp: weather.current.temperature_2m,
                 clouds: weather.current.cloud_cover,
                 rain: weather.current.rain,
-                snow: weather.current.snowfall,
-                wind: weather.current.wind_speed_10m,
-                w_code: weather.current.weather_code,
+                //snow: weather.current.snowfall,
+                //wind: weather.current.wind_speed_10m,
+                //w_code: weather.current.weather_code,
             };
 
             let mut visuals = egui::Visuals::dark();
-            visuals.panel_fill = egui::Color32::from_rgb(5, 5, 5);
+            visuals.panel_fill = egui::Color32::from_rgb(29,65,77);
             visuals.override_text_color = Some(egui::Color32::from_rgb(250, 250, 250));
             _cc.egui_ctx.set_visuals(visuals);
 
@@ -37,13 +37,13 @@ pub fn create_ui(weather: weather::Forecast){
 
 #[derive(Default)]
 struct MyEguiApp {
-    datetime: String,
+    //datetime: String,
     temp: f32,
     clouds: f32,
     rain: f32,
-    snow: f32,
-    wind: f32,
-    w_code: u32,
+    //snow: f32,
+    //wind: f32,
+    //w_code: u32,
 }
 
 impl MyEguiApp {
