@@ -1,31 +1,51 @@
+use egui::debug_text::print;
 use reqwest;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
-pub struct Forecast {
-    pub current: Current,
+struct Forecast {
+    weather: weather,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct Current {
-    pub time: String,
-    pub temperature_2m: f32,
-    pub cloud_cover: f32,
-    pub rain: f32,
-    pub snowfall: f32,
-    pub wind_speed_10m: f32,
-    pub weather_code: u32,
+struct weather {
+    timestamp: String,
+    source_id: i32,
+    cloud_cover: f32,
+    condition: String,
+    dew_point: f32,
+    icon: String,
+    pressure_msl: f32,
+    relative_humidity: i32,
+    temperature: f32,
+    visibility: i32,
 }
 
-pub fn get_weather() -> Forecast {
+#[derive(Debug, Deserialize)]
+pub struct AngusWeatherData {
+    pub temperature: f32,
+    pub cloud_cover: f32,
+    pub condition: String,
+}
+
+pub fn get_weather() -> AngusWeatherData {
     print!("Start fetching Weather\n");
 
-    let url = "https://api.open-meteo.com/v1/forecast?latitude=51.2563&longitude=7.1482&current=temperature_2m,cloud_cover,rain,snowfall,wind_speed_10m,weather_code&timezone=Europe%2FBerlin";
+    let url = "https://api.brightsky.dev/current_weather?lat=51.2563&lon=7.1482&units=dwd";
     let resp = reqwest::blocking::get(url)
         .unwrap()
         .json::<Forecast>()
         .unwrap();
 
+    println!("{}", resp.weather.temperature);
+
     print!("Finish fetching Weather\n");
-    return resp;
+
+    let angus_weather = AngusWeatherData {
+        temperature: resp.weather.temperature,
+        cloud_cover: resp.weather.cloud_cover,
+        condition: resp.weather.condition,
+    };
+
+    return angus_weather;
 }

@@ -1,8 +1,8 @@
 use eframe::{egui};
-use crate::weather;
 use crate::angus_builder;
+use crate::weather::AngusWeatherData;
 
-pub fn create_ui(weather: weather::Forecast){
+pub fn create_ui(weather: AngusWeatherData){
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([365.0, 460.])
@@ -16,13 +16,9 @@ pub fn create_ui(weather: weather::Forecast){
         Box::new(move |_cc| {
             egui_extras::install_image_loaders(&_cc.egui_ctx);
             let app = MyEguiApp {
-                //datetime: weather.current.time,
-                temp: weather.current.temperature_2m,
-                clouds: weather.current.cloud_cover,
-                rain: weather.current.rain,
-                //snow: weather.current.snowfall,
-                //wind: weather.current.wind_speed_10m,
-                //w_code: weather.current.weather_code,
+                temp: weather.temperature,
+                clouds: weather.cloud_cover,
+                condition: weather.condition,
             };
 
             let mut visuals = egui::Visuals::dark();
@@ -37,18 +33,14 @@ pub fn create_ui(weather: weather::Forecast){
 
 #[derive(Default)]
 struct MyEguiApp {
-    //datetime: String,
     temp: f32,
     clouds: f32,
-    rain: f32,
-    //snow: f32,
-    //wind: f32,
-    //w_code: u32,
+    condition: String,
 }
 
 impl MyEguiApp {
     fn test(&mut self, ctx: &egui::Context) {
-        let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp, self.clouds, self.rain);
+        let to_paint: Vec<egui::Image<'static>> = angus_builder::get_angus(self.temp, self.clouds);
 
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.add_space(28.0);
